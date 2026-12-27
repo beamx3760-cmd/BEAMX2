@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="BEAMX2 — Personal space, music, links and creations.">
+<title>BEAMX2 — Dark Minimal Fantasy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#09090d;--panel:#111118;--panel2:#171720;--line:rgba(255,255,255,.09);--text:#f4f2fa;--muted:#a5a1b2;--purple:#9b72f2;--purple2:#6d43c4;--glow:rgba(139,92,246,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,rgba(103,70,170,.22),transparent 48%),var(--bg);color:var(--text);font-family:'Kanit',sans-serif;font-weight:300;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#bba4ff 1px,transparent 1px);background-size:82px 82px;mask-image:linear-gradient(to bottom,black,transparent 70%);z-index:-1}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(9,9,13,.78);backdrop-filter:blur(18px);z-index:10}
+.brand{font:700 21px 'Space Grotesk';letter-spacing:2px}.brand span{color:var(--purple)}
+.navlinks{display:flex;gap:27px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white}
+.pill{border:1px solid rgba(155,114,242,.45);border-radius:30px;padding:9px 16px;color:#d9caff;font-size:13px;background:rgba(155,114,242,.08)}
+.hero{min-height:650px;display:grid;place-items:center;text-align:center;position:relative;padding:90px 0 80px}
+.orb{position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle,rgba(130,82,230,.20),rgba(130,82,230,.04) 48%,transparent 70%);filter:blur(8px);top:100px;left:50%;transform:translateX(-50%);pointer-events:none}
+.eyebrow{font:500 11px 'Space Grotesk';letter-spacing:5px;color:#bba4ff;text-transform:uppercase}
+.hero h1{font:700 clamp(58px,11vw,112px)/.98 'Space Grotesk';letter-spacing:-5px;margin:25px 0 20px;text-shadow:0 0 45px rgba(155,114,242,.18)}
+.hero h1 span{color:var(--purple)}
+.hero p{color:var(--muted);max-width:520px;margin:0 auto;line-height:2;font-size:15px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn{border:1px solid var(--line);padding:12px 21px;border-radius:10px;background:#17151f;color:white;font:400 14px 'Kanit';cursor:pointer;transition:.2s}
+.btn.primary{background:linear-gradient(135deg,#9b72f2,#6841bd);border-color:transparent;box-shadow:0 8px 30px var(--glow)}
+.btn:hover{transform:translateY(-2px);border-color:#9b72f2}
+.scrollhint{position:absolute;bottom:25px;color:#777184;font:10px 'Space Grotesk';letter-spacing:3px}
+section{padding:78px 0;scroll-margin-top:75px}
+.section-head{margin-bottom:28px}.kicker{color:var(--purple);font:500 10px 'Space Grotesk';letter-spacing:4px}.section-head h2{font:600 34px 'Space Grotesk';margin:9px 0}.section-head p{color:var(--muted);margin:0;font-size:14px}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.card{background:linear-gradient(145deg,rgba(25,24,35,.94),rgba(14,14,20,.96));border:1px solid var(--line);border-radius:18px;padding:28px}
+.about-card{min-height:220px}.about-card h3{font:600 21px 'Space Grotesk';margin:0 0 12px}.about-card p{color:var(--muted);line-height:1.9;margin:0}
+.statbox{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;min-height:220px;background:radial-gradient(circle at 50% 0,rgba(155,114,242,.15),transparent 65%),var(--panel)}
+.monogram{width:75px;height:75px;border:1px solid rgba(155,114,242,.55);border-radius:22px;display:grid;place-items:center;font:700 24px 'Space Grotesk';color:#d8c9ff;box-shadow:0 0 35px var(--glow);transform:rotate(-5deg);margin-bottom:17px}
+.statbox small{color:var(--muted);letter-spacing:2px;font:10px 'Space Grotesk'}
+.music-card{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.disc{width:88px;height:88px;border-radius:50%;background:radial-gradient(circle,#15131d 0 12%,#8d66dc 13% 15%,#262032 16% 42%,#8d66dc 43% 45%,#17151e 46%);border:5px solid #24212d;box-shadow:0 0 35px var(--glow);flex:none}
+.disc.playing{animation:spin 5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.track{flex:1;min-width:180px}.track strong{font:600 17px 'Space Grotesk'}.track p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.music-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#201b2b;color:white;cursor:pointer;font-size:16px}
+input[type=range]{accent-color:var(--purple);width:90px}input[type=file]{display:none}
+.upload{font-size:12px;color:#d7c9ff;border:1px dashed rgba(155,114,242,.5);padding:10px 13px;border-radius:9px;cursor:pointer}
+.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.social{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.2s}
+.social:hover{transform:translateY(-3px);border-color:rgba(155,114,242,.55);background:#171421}
+.social .symbol{font:600 20px 'Space Grotesk';color:#c9b5ff}.social strong{display:block;margin:11px 0 2px;font:500 15px 'Space Grotesk'}.social small{color:var(--muted)}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:13px}
+.gallery-tile{height:190px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(145deg,#282238,#111118 70%);display:flex;align-items:end;padding:17px;position:relative;overflow:hidden}
+.gallery-tile:before{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(190,160,255,.22);border-radius:50%;right:-30px;top:-55px;box-shadow:0 0 55px rgba(155,114,242,.16),inset 0 0 35px rgba(155,114,242,.12)}
+.gallery-tile:nth-child(2){background:linear-gradient(145deg,#20202b,#111118)}.gallery-tile:nth-child(3){background:linear-gradient(145deg,#211a30,#111118)}
+.gallery-tile span{font:500 12px 'Space Grotesk';letter-spacing:2px;z-index:1}
+footer{border-top:1px solid var(--line);padding:30px 0;color:#777184;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#211b2d;border:1px solid #6841bd;padding:10px 16px;border-radius:10px;font-size:12px;transition:.25s;z-index:20;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.navlinks{gap:12px;font-size:11px}.navlinks a:nth-child(3){display:none}.navlinks a:nth-child(4){display:none}.wrap{width:min(100% - 28px,1100px)}.hero{min-height:590px}.hero h1{letter-spacing:-3px}.about-grid{grid-template-columns:1fr}.social-grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr 1fr}.gallery-tile:first-child{grid-column:span 2}.music-card{gap:14px}.music-controls{width:100%}}
+</style>
+</head>
+<body>
+<nav><div class="wrap" style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="#home">BEAM<span>X2</span></a><div class="navlinks"><a href="#about">ABOUT</a><a href="#music">MUSIC</a><a href="#social">SOCIAL</a><a href="#gallery">GALLERY</a></div><a class="pill" href="#social">CONTACT ↗</a></div></nav>
+<main>
+<section class="hero" id="home"><div class="orb"></div><div class="wrap"><div class="eyebrow">WELCOME TO MY SPACE</div><h1>BEAM<span>X2</span></h1><p>พื้นที่เล็ก ๆ ที่รวมตัวตน เสียงเพลง และสิ่งที่ผมชอบ<br>Minimal outside. A little fantasy inside.</p><div class="actions"><a class="btn primary" href="#about">EXPLORE SPACE ↘</a><a class="btn" href="#music">♫ LISTEN TO MUSIC</a></div></div><div class="scrollhint">SCROLL TO EXPLORE　↓</div></section>
+<section id="about"><div class="wrap"><div class="section-head"><div class="kicker">01 / INTRODUCTION</div><h2>About Me<span style="color:var(--purple)">.</span></h2><p>ทำความรู้จักกับ BEAMX2</p></div><div class="about-grid"><div class="card about-card"><h3>Hello, I'm BEAM.</h3><p>ยินดีต้อนรับเข้าสู่พื้นที่ส่วนตัวของผม เว็บไซต์นี้เป็นที่รวบรวมช่องทางติดต่อ เพลง รูปภาพ และผลงานต่าง ๆ สามารถปรับข้อความส่วนนี้ให้เป็นเรื่องราวของคุณได้เลย</p></div><div class="card statbox"><div class="monogram">BX</div><small>PERSONAL SPACE · EST. 2026</small><div style="margin-top:9px;font:500 14px 'Space Grotesk'">BEAMX2</div></div></div></div></section>
+<section id="music"><div class="wrap"><div class="section-head"><div class="kicker">02 / SOUNDTRACK</div><h2>Music Player<span style="color:var(--purple)">.</span></h2><p>เลือกเพลง MP3 จากเครื่อง แล้วกดเล่นได้เลย</p></div><div class="card music-card"><div class="disc" id="disc"></div><div class="track"><strong id="trackName">Your soundtrack</strong><p id="trackStatus">ยังไม่ได้เลือกเพลง · เลือกไฟล์ MP3 เพื่อเริ่มฟัง</p></div><div class="music-controls"><button class="iconbtn" id="playBtn" aria-label="เล่นเพลง">▶</button><label class="upload" for="audioFile">＋ เลือกเพลง MP3</label><input id="audioFile" type="file" accept="audio/*"><span style="font-size:11px;color:var(--muted)">VOL</span><input id="volume" type="range" min="0" max="1" step=".01" value=".7"></div></div></div></section>
+<section id="social"><div class="wrap"><div class="section-head"><div class="kicker">03 / FIND ME</div><h2>Social & Contact<span style="color:var(--purple)">.</span></h2><p>ช่องทางติดตามและติดต่อ</p></div><div class="social-grid">
+<a class="social" href="#" data-link="facebook"><span class="symbol">f.</span><strong>Facebook</strong><small>Connect with me ↗</small></a>
+<a class="social" href="#" data-link="instagram"><span class="symbol">◎</span><strong>Instagram</strong><small>Follow my moments ↗</small></a>
+<a class="social" href="#" data-link="line"><span class="symbol">▱</span><strong>LINE</strong><small>Send me a message ↗</small></a>
+<a class="social" href="#" data-link="tiktok"><span class="symbol">♪</span><strong>TikTok</strong><small>Watch my videos ↗</small></a>
+<a class="social" href="#" data-link="discord"><span class="symbol">⌘</span><strong>Discord</strong><small>Join my community ↗</small></a>
+<a class="social" href="mailto:hello@example.com"><span class="symbol">✉</span><strong>Email</strong><small>Get in touch ↗</small></a>
+</div><p style="font-size:11px;color:#777184;margin-top:14px">* เปลี่ยนลิงก์ # ในไฟล์ index.html ให้เป็นลิงก์โซเชียลของคุณก่อนเผยแพร่</p></div></section>
+<section id="gallery"><div class="wrap"><div class="section-head"><div class="kicker">04 / COLLECTION</div><h2>Gallery<span style="color:var(--purple)">.</span></h2><p>มุมเล็ก ๆ สำหรับรูปภาพและผลงานของคุณ</p></div><div class="gallery"><div class="gallery-tile"><span>MY WORLD / 001</span></div><div class="gallery-tile"><span>CREATIONS / 002</span></div><div class="gallery-tile"><span>MOMENTS / 003</span></div></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 BEAMX2. ALL RIGHTS RESERVED.</span><span>DESIGNED IN DARK MODE · ✦</span></div></footer>
+<div id="toast">เลือกไฟล์เพลงก่อนนะ</div>
+<audio id="audio" preload="none"></audio>
+<script>
+const audio=document.getElementById('audio'),file=document.getElementById('audioFile'),play=document.getElementById('playBtn'),disc=document.getElementById('disc'),nameEl=document.getElementById('trackName'),statusEl=document.getElementById('trackStatus'),toast=document.getElementById('toast');
+let objectUrl=null;
+function notify(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2300)}
+file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);audio.src=objectUrl;nameEl.textContent=f.name.replace(/\.[^.]+$/,'');statusEl.textContent='พร้อมเล่น · '+(f.type||'audio file');play.textContent='▶';disc.classList.remove('playing');notify('เพิ่มเพลงเรียบร้อยแล้ว')});
+play.addEventListener('click',async()=>{if(!audio.src){notify('กรุณาเลือกไฟล์เพลงก่อน');file.click();return}if(audio.paused){try{await audio.play();play.textContent='Ⅱ';disc.classList.add('playing')}catch(e){notify('ไม่สามารถเล่นไฟล์นี้ได้')}}else{audio.pause();play.textContent='▶';disc.classList.remove('playing')}});
+audio.addEventListener('ended',()=>{play.textContent='▶';disc.classList.remove('playing')});
+document.getElementById('volume').addEventListener('input',e=>audio.volume=Number(e.target.value));audio.volume=.7;
+document.querySelectorAll('[data-link]').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#'){e.preventDefault();notify('ใส่ลิงก์ '+a.dataset.link+' ของคุณในไฟล์ index.html ก่อนนะ')}}));
+</script>
+</body>
+</html>
